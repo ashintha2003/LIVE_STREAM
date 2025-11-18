@@ -13,7 +13,7 @@
 #define DEFAULT_DISABLE_RTCP FALSE
 
 /* Hardcoded pipeline */
-#define CAMERA_PIPELINE "( v4l2src device=/dev/video0 ! image/jpeg, width=1920, height=1080, framerate=30/1 ! jpegdec ! videoconvert ! x264enc tune=zerolatency speed-preset=superfast bitrate=50000 key-int-max=30 ! rtph264pay name=pay0 pt=96 )"
+#define CAMERA_PIPELINE "( v4l2src device=/dev/video0 ! image/jpeg, width=1920, height=1080, framerate=30/1 ! jpegdec ! videoconvert ! x264enc tune=zerolatency speed-preset=superfast bitrate=10000 key-int-max=30 ! rtph264pay name=pay0 pt=96 )"
 
 /* ----------------- RTSP SERVER FUNCTION ----------------- */
 void start_rtsp_server() {
@@ -55,4 +55,5 @@ int main() {
     start_rtsp_server();
     return 0;
 }
+
 
